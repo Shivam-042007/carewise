@@ -1,0 +1,8 @@
+# Keep line endings consistent between Windows and Linux (prevents whole-file "changes" in git)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.svg text

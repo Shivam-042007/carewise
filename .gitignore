@@ -1,0 +1,14 @@
+# dependencies & build output
+node_modules
+dist
+*.tsbuildinfo
+.DS_Store
+
+# secrets: NEVER commit real values. Real values live only in untracked .env files
+# and in your hosting dashboards (Vercel / Render). Only blank *.example templates are tracked.
+.env
+.env.*
+!.env.example
+service-account*.json
+*.pem
+*.key

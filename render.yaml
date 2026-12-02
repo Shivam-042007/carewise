@@ -1,0 +1,29 @@
+# Render Blueprint: deploys ONLY the Express API from the /server folder.
+# The React frontend is hosted separately (Vercel), see DEPLOY.md.
+#
+# The four values marked `sync: false` are secrets: Render asks for them when you create the
+# Blueprint (and you can edit them later under the service's "Environment" tab).
+# They must NEVER be written into this file or committed to git.
+services:
+  - type: web
+    name: carewise-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs before every commit. Enable once per clone with:  git config core.hooksPath .githooks
+node scripts/check-secrets.mjs || exit 1
